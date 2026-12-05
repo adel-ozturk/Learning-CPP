@@ -18,7 +18,7 @@ struct Account {
     int iAccountNumber;
     std::string sOwnerName;
     double dBalance;
-    char cAccountType; // 'S' for Savings, 'C' for Checking
+    char cAccountType; // 'S' savings, 'C' checking
 };
 
 void vClearInput() {
@@ -141,13 +141,11 @@ void vTestBoundaryConditions() {
     Account testAcc{999, "Test Account", 1000.0, 'S'};
     vDisplayAccountSummary(testAcc);
 
-    // 1. Large deposit exceeding MAX_BALANCE is rejected safely
     double dLargeAmount = 2000000000.0;
     std::cout << "\nTest 1: Large deposit of $" << std::fixed << std::setprecision(2) << dLargeAmount << std::endl;
     bDeposit(testAcc, dLargeAmount);
     vDisplayAccountSummary(testAcc);
 
-    // 2. Full double precision for interest calculation
     testAcc.dBalance = 100.0;
     double dRate = 0.03333333;
     double dDailyRate = dRate / 365.0;
@@ -158,7 +156,6 @@ void vTestBoundaryConditions() {
     std::cout << "Daily rate: " << dDailyRate << std::endl;
     std::cout << "Interest for 30 days: $" << std::setprecision(4) << dInterest << std::endl;
 
-    // 3. Double precision currency conversion
     double dLargeBalance = 1000000.0;
     double dEurAmount = dConvertCurrency(dLargeBalance, 'U', 'E');
     double dJpyAmount = dConvertCurrency(dLargeBalance, 'U', 'J');
@@ -169,7 +166,6 @@ void vTestBoundaryConditions() {
     std::cout << "Converted to EUR: " << dEurAmount << " EUR" << std::endl;
     std::cout << "Converted to JPY: " << dJpyAmount << " JPY" << std::endl;
 
-    // 4. Safe integer overflow check using 64-bit arithmetic
     int iMaxInt = std::numeric_limits<int>::max();
     int iSmallInt = 100;
     std::cout << "\nTest 4: Overflow prevention" << std::endl;

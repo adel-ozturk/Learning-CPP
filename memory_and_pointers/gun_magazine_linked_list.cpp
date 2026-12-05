@@ -1,10 +1,6 @@
 #include <iostream>
 #include <string>
 
-// Konzept Skizzen:
-// ../Bilder/Adventure-Game-Entities.jpg
-// ../Bilder/system_architektur_speichermodell.png
-
 struct BulletNode {
     std::string sAmmoType;
     int iDmg;
@@ -22,7 +18,7 @@ class Gun {
 private:
     const std::string p_sType;
     bool p_bAutomatic;
-    BulletNode* p_pMagHead; // Top bullet in the magazine stack
+    BulletNode* p_pMagHead;
 
 public:
     Gun(const std::string& sType, bool bAutomatic, int iAmmo)
@@ -33,7 +29,7 @@ public:
         }
     }
 
-    // Prevent shallow copy double-free
+    // no shallow copies (avoids double-free)
     Gun(const Gun&) = delete;
     Gun& operator=(const Gun&) = delete;
 
@@ -108,7 +104,7 @@ int main() {
     sniper.vAusgeben();
     vSwitchFireMode(sniper);
     sniper.vAusgeben();
-    sniper.iShoot(5); // Triggers empty magazine feedback
+    sniper.iShoot(5);
 
     return 0;
 }

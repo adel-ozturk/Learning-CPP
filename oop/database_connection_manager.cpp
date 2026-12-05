@@ -86,19 +86,16 @@ int DatabaseConnection::s_iNextId = 0;
 int main() {
     std::cout << "=== Database Connection Manager ===" << std::endl;
 
-    // 1. Default constructor
     DatabaseConnection defaultDb;
     std::cout << "Default DB ID: " << defaultDb.iGetId()
               << ", connected: " << (defaultDb.bGetConnectionStatus() ? "yes" : "no") << std::endl;
     defaultDb.vExecuteQuery("SELECT * FROM users;");
 
-    // 2. Parameterized constructor
     std::cout << std::endl;
     DatabaseConnection mainDb("192.168.1.10:5432", "StdSQL");
     std::cout << "Main DB ID: " << mainDb.iGetId() << std::endl;
     mainDb.vExecuteQuery("INSERT INTO logs VALUES ('startup');");
 
-    // 3. Copy constructor inside nested scope
     std::cout << std::endl;
     {
         DatabaseConnection backupDb = mainDb;
@@ -106,7 +103,6 @@ int main() {
         std::cout << "--- Leaving nested scope ---" << std::endl;
     }
 
-    // 4. Copy assignment operator
     std::cout << std::endl;
     defaultDb = mainDb;
     defaultDb.vExecuteQuery("SELECT version();");

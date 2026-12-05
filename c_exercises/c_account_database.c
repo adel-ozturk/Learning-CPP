@@ -41,10 +41,14 @@ int main(void) {
         arrUserBase[i].iAccStat = iStatus;
 
         printf("Benutzername: ");
-        scanf("%29s", arrUserBase[i].sUserName);
+        if (scanf("%29s", arrUserBase[i].sUserName) != 1) {
+            break;
+        }
 
         printf("Passwort: ");
-        scanf("%29s", arrUserBase[i].sPassword);
+        if (scanf("%29s", arrUserBase[i].sPassword) != 1) {
+            break;
+        }
 
         iAccountCount++;
         printf("\n");

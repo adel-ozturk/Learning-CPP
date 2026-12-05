@@ -36,7 +36,6 @@ int main() {
     vDisplayDataPoint(sensor1);
     vDisplayDataPoint(sensor2);
 
-    // Reference stays bound to sensor2
     DataPoint& sensorRef = sensor2;
     std::cout << "\nReference value: " << sensorRef.dValue << std::endl;
     std::cout << "sensor2 and sensorRef share address: "
@@ -44,7 +43,6 @@ int main() {
 
     vProcessDataPoint(sensorRef);
 
-    // Pointer can be reassigned and checked for nullptr
     std::cout << "\n=== Pointer Flexibility & Null Safety ===\n";
     DataPoint* pActiveSensor = &sensor1;
     vSafeUpdateViaPointer(pActiveSensor, 27.8);
@@ -52,7 +50,6 @@ int main() {
     pActiveSensor = nullptr;
     vSafeUpdateViaPointer(pActiveSensor, 99.9);
 
-    // Dynamic allocation with safe cleanup
     std::cout << "\n=== Dynamic Sensor Allocation ===\n";
     DataPoint* pDynamicSensor = new DataPoint{1013.25, "Pressure", 3000};
     vDisplayDataPoint(*pDynamicSensor);

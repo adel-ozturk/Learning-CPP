@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C++ and C exercises
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/lcpp_bin
+
+          for f in basics/*.cpp oop/*.cpp memory_and_pointers/*.cpp inheritance/*.cpp; do
+            echo "Compiling $f"
+            g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror "$f" -o "/tmp/lcpp_bin/$(basename "$f" .cpp)"
+          done
+
+          echo "Compiling multi_file_math/*.cpp"
+          g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror multi_file_math/*.cpp -o /tmp/lcpp_bin/multi_file_math
+
+          for f in c_exercises/*.c; do
+            echo "Compiling $f"
+            gcc -std=c11 -Wall -Wextra -Wpedantic -Werror "$f" -o "/tmp/lcpp_bin/$(basename "$f" .c)"
+          done

@@ -148,7 +148,7 @@ int main() {
     std::cout << std::fixed << std::setprecision(2)
               << "\nCombined area of all shapes: " << dTotalArea << std::endl;
 
-    // Verify validation on impossible triangle
+    // invalid triangle (violates triangle inequality)
     try {
         Triangle invalidTri("Yellow", 1.0, 1.0, 2.0, 10.0);
         invalidTri.vDisplayInfo();

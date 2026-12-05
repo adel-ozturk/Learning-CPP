@@ -54,7 +54,7 @@ class ServiceComponent : public std::enable_shared_from_this<ServiceComponent> {
 private:
     std::string p_sComponentName;
     std::shared_ptr<ConnectionPool> p_pPool;
-    std::weak_ptr<ServiceComponent> p_pParent; // weak_ptr breaks cyclic reference
+    std::weak_ptr<ServiceComponent> p_pParent; // weak_ptr avoids reference cycle
     std::vector<std::shared_ptr<ServiceComponent>> p_vecChildren;
 
 public:

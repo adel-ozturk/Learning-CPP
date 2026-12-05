@@ -1,8 +1,6 @@
 #include <iostream>
 #include <random>
 
-// Konzept Skizze: ../Bilder/pointers.png
-
 int main() {
     constexpr int SIZE = 5;
     int arrNumbers[SIZE] = {};

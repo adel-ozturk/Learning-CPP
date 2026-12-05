@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-// Unprotected version for comparison (public members allow arbitrary mutation)
+// unprotected counterpart for comparison
 class InsecureAccount {
 public:
     std::string sAccountNumber;
@@ -166,7 +166,7 @@ int main() {
     insecure.sAccountNumber = "ACC001";
     insecure.sOwnerName = "John Doe";
     insecure.dBalance = 1000.0;
-    insecure.dBalance = -5000.0; // Unchecked invalid state
+    insecure.dBalance = -5000.0;
     insecure.vDisplayAccount();
 
     std::cout << "\n2. Secure account (encapsulated & validated):\n";

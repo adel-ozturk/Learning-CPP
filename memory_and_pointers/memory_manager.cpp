@@ -10,7 +10,7 @@
 #include <sstream>
 #include <string>
 
-// Re-entrancy guard prevents STL containers inside MemoryManager from recursively triggering tracking
+// stops internal STL allocations from re-entering operator new
 static thread_local bool g_bInsideTracker = false;
 
 struct TrackerGuard {
@@ -236,7 +236,6 @@ public:
         std::size_t iByteCount = static_cast<std::size_t>(p_iWidth * p_iHeight * 3);
         unsigned char* pTempBuffer = new unsigned char[iByteCount];
 
-        // Invert RGB pixel values as a sample filter
         for (std::size_t i = 0; i < iByteCount; ++i) {
             pTempBuffer[i] = static_cast<unsigned char>(255 - p_pImageData[i]);
         }
@@ -292,21 +291,20 @@ public:
         int* pIntentionalLeak = new int[4];
         pIntentionalLeak[0] = 99;
         g_pMemoryManager->vReportLeaks();
-        // Clean up after verifying detection
         delete[] pIntentionalLeak;
     }
 
     static void vTestErrorConditions() {
         std::cout << "\n--- Test 4: Error Handling (null, double delete, untracked) ---\n";
         int* pNull = nullptr;
-        delete pNull; // Safely ignored
+        delete pNull;
 
         int* pVal = new int(7);
         delete pVal;
-        g_pMemoryManager->vDeallocateMemory(pVal, false); // Double-delete caught
+        g_pMemoryManager->vDeallocateMemory(pVal, false);
 
         int iStackVar = 123;
-        g_pMemoryManager->vDeallocateMemory(&iStackVar, false); // Untracked pointer caught
+        g_pMemoryManager->vDeallocateMemory(&iStackVar, false);
     }
 };
 

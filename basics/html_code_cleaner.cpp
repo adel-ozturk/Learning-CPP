@@ -8,7 +8,7 @@ std::string sCleanHtmlCode(std::string sCode) {
         {"&amp;", "&"},
         {"&quot;", "\""},
         {"<br>", "\n"},
-        {"\xC2\xA0", " "} // Non-breaking space (UTF-8 NBSP)
+        {"\xC2\xA0", " "} // UTF-8 NBSP
     };
 
     for (const auto& [sFrom, sTo] : replacements) {
