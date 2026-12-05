@@ -45,6 +45,7 @@ public:
         vOpenResource(sPath);
     }
 
+    // reopen own handle so copies don't share one fstream
     ResourceHandler(const ResourceHandler& other)
         : p_pFileStream(nullptr), p_sFilePath(other.p_sFilePath), p_bIsResourceOpen(false) {
         if (other.p_bIsResourceOpen) {
@@ -55,6 +56,7 @@ public:
     }
 
     ResourceHandler& operator=(const ResourceHandler& other) {
+        // self-assignment check before closing current handle
         if (this != &other) {
             vReleaseResource();
             p_sFilePath = other.p_sFilePath;
@@ -107,7 +109,7 @@ int main() {
     std::cout << "Handler4 open: " << (handler4.bIsOpen() ? "true" : "false") << std::endl;
     handler4.vWriteData("This write should fail cleanly");
 
-    std::remove(sTempFile.c_str());
+    std::remove(sTempFile.c_str()); // remove demo temp file
     std::cout << "\n=== Program Ending ===" << std::endl;
     return 0;
 }

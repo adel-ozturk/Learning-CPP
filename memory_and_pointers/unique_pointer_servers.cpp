@@ -64,6 +64,7 @@ public:
         std::string sName = p_vecServers.back()->sGetName();
         std::cout << "Manager " << p_sManagerId << " transferring " << sName << std::endl;
 
+        // move out before pop_back invalidates back()
         auto pTransferred = std::move(p_vecServers.back());
         p_vecServers.pop_back();
         return pTransferred;

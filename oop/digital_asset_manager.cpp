@@ -14,6 +14,7 @@ private:
 
     static std::string sGetTimestamp() {
         auto now = std::chrono::system_clock::now();
+        // C++20 <format> timestamp (seconds precision)
         return std::format("{:%Y-%m-%d %H:%M:%S}", std::chrono::floor<std::chrono::seconds>(now));
     }
 

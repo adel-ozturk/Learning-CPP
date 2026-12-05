@@ -50,6 +50,7 @@ public:
     std::string sGetName() const { return p_sPoolName; }
 };
 
+// enable_shared_from_this lets vAddChild hand out a weak_ptr to *this
 class ServiceComponent : public std::enable_shared_from_this<ServiceComponent> {
 private:
     std::string p_sComponentName;

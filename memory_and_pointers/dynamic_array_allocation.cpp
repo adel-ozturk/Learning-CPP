@@ -20,6 +20,7 @@ int* pCreateDataArray(int iSize, const std::string& sArrayName) {
     }
 }
 
+// pointer-by-ref so caller's pointer becomes nullptr
 void vDestroyDataArray(int*& pArray, const std::string& sArrayName) {
     if (pArray != nullptr) {
         std::cout << "Deallocating " << sArrayName << " at address: " << pArray << std::endl;

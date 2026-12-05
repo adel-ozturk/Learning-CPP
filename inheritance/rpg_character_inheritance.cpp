@@ -17,6 +17,7 @@ public:
         std::cout << "Character " << p_sName << " created" << std::endl;
     }
 
+    // virtual so deleting via Character* runs derived destructors
     virtual ~Character() {
         std::cout << "Character " << p_sName << " destroyed" << std::endl;
     }

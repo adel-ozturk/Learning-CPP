@@ -1,6 +1,6 @@
 #include <iostream>
 
-class Cost;
+class Cost; // forward declaration for Revenue's friend signature
 
 class Revenue {
     friend bool bIsProfitable(const Cost& cost, const Revenue& revenue);

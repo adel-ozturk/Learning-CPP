@@ -53,6 +53,7 @@ public:
 
     void* pAllocateMemory(std::size_t iSize, bool bIsArray) {
         TrackerGuard guard;
+        // operator new must return a non-null pointer even for 0 bytes
         std::size_t iAllocSize = (iSize == 0) ? 1 : iSize;
         void* pPtr = std::malloc(iAllocSize);
         if (pPtr == nullptr) {
@@ -190,6 +191,7 @@ void operator delete(void* pPtr) noexcept {
     std::free(pPtr);
 }
 
+// C++14+ sized deallocation overload
 void operator delete(void* pPtr, std::size_t) noexcept {
     ::operator delete(pPtr);
 }

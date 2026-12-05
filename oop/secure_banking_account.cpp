@@ -38,6 +38,7 @@ private:
 
     void vLogTransaction(const std::string& sEntry) {
         p_vecTransactionHistory.push_back(sEntry);
+        // cap history at last 50 entries
         if (p_vecTransactionHistory.size() > 50) {
             p_vecTransactionHistory.erase(p_vecTransactionHistory.begin());
         }
