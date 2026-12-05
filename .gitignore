@@ -1,0 +1,20 @@
+# Compiled binaries and object files
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# Build directories
+build/
+**/build/
+
+# IDE and temporary files
+.vscode/
+tempCodeRunnerFile.*
+*.log
+test_file.txt
+raii_demo_temp.txt
+.DS_Store
+Thumbs.db
